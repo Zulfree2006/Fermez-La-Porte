@@ -1,8 +1,11 @@
 [gd_scene format=4 uid="uid://c76fgdy5wa863"]
 
 [ext_resource type="Texture2D" uid="uid://t1ta03nw6slb" path="res://Assets/Pixel Aventure asset/Background/Green.png" id="1_waekl"]
+[ext_resource type="Script" uid="uid://b6au1hkg0fybv" path="res://Scripts/test_level.gd" id="1_xlsm3"]
 [ext_resource type="Texture2D" uid="uid://7fkl7oodx2ia" path="res://Assets/Terrain (16x16).png" id="2_mvtj7"]
 [ext_resource type="PackedScene" uid="uid://cw32x6dy7lpxq" path="res://MainCharacter.tscn" id="3_xlsm3"]
+[ext_resource type="PackedScene" uid="uid://ccjoas0fa2eu7" path="res://Door.tscn" id="4_mvtj7"]
+[ext_resource type="PackedScene" uid="uid://bsct4o8bpxlet" path="res://Lever.tscn" id="5_xlsm3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vvvv7"]
 texture = ExtResource("2_mvtj7")
@@ -292,13 +295,18 @@ texture = ExtResource("2_mvtj7")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_vvvv7")
 
-[node name="Node" type="Node" unique_id=1305301714]
+[node name="TestLevel" type="Node2D" unique_id=745496966]
+script = ExtResource("1_xlsm3")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=2041536778]
 texture_filter = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -233.0
+offset_top = -32.0
+offset_right = 1384.0
+offset_bottom = 734.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_waekl")
@@ -313,3 +321,23 @@ tile_set = SubResource("TileSet_g3bus")
 [node name="CharacterBody2D" parent="." unique_id=1860246492 instance=ExtResource("3_xlsm3")]
 position = Vector2(60, 422)
 scale = Vector2(2, 2)
+
+[node name="Door" parent="." unique_id=795094634 instance=ExtResource("4_mvtj7")]
+position = Vector2(573, 352)
+
+[node name="Lever" parent="." unique_id=1947541725 instance=ExtResource("5_xlsm3")]
+position = Vector2(197, 426)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=793360854]
+
+[node name="Label" type="Label" parent="UI" unique_id=1512242290]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 100
+text = "Niveau terminé !"
+horizontal_alignment = 1
+vertical_alignment = 1

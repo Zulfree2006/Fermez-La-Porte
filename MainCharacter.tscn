@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dqn71ucxdna1d" path="res://Assets/Pixel Aventure asset/Main Characters/Pink Man/Idle (32x32).png" id="1_ffy1q"]
 [ext_resource type="Texture2D" uid="uid://bbrl2eiuj42rn" path="res://Assets/Pixel Aventure asset/Main Characters/Pink Man/Jump (32x32).png" id="1_li8uu"]
-[ext_resource type="Script" uid="uid://d150ngs5datnp" path="res://main_character.gd" id="1_se01g"]
+[ext_resource type="Script" uid="uid://d150ngs5datnp" path="res://Scripts/main_character.gd" id="1_se01g"]
 [ext_resource type="Texture2D" uid="uid://bln5u5gpvmibh" path="res://Assets/Pixel Aventure asset/Main Characters/Pink Man/Run (32x32).png" id="3_se01g"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r7r43"]
@@ -190,7 +190,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g3bus"]
 size = Vector2(21.65625, 26)
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1860246492]
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1860246492 groups=["player"]]
 script = ExtResource("1_se01g")
 
 [node name="TextureRect" type="AnimatedSprite2D" parent="." unique_id=1721030891]
